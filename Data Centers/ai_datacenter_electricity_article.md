@@ -1,7 +1,7 @@
 ---
 title: "The Electricity Demands of AI Data Centers: What They Mean for Power Grids, and for Pakistan"
 slug: "ai-data-centers-electricity-demand-pakistan"
-description: "A review of how AI data centers use electricity and strain power grids across long-term planning, short-term operation and real-time stability, based on a 2025 Texas A&M and Harvard preprint, applied to Pakistan's surplus capacity, solar boom and 2,000 MW allocation for AI data centers and bitcoin mining."
+description: "A review of how AI data centers use electricity and strain power grids across long-term planning, short-term operation and real-time stability, based on a peer-reviewed study by researchers at Texas A&M and Harvard, applied to Pakistan's surplus capacity, solar boom and 2,000 MW allocation for AI data centers and bitcoin mining."
 category: "AI Infrastructure & Energy Systems"
 tags: "AI data centers, electricity demand, power grid, grid stability, demand response, data center cooling, PUE, Pakistan electricity, NEPRA, capacity payments, rooftop solar, energy policy"
 ---
@@ -14,7 +14,7 @@ tags: "AI data centers, electricity demand, power grid, grid stability, demand r
 
 Every time someone asks a chatbot a question, a rack of processors somewhere draws a little extra power from the grid. A single question uses very little power. But billions of them every day, plus the weeks of nonstop computation needed to train the models in the first place, now add up to one of the fastest growing sources of electricity demand in the world.
 
-A recent study on electricity consumption and impacts of AI data centers by Xin Chen et al. <sup><a href="https://www.sciencedirect.com/science/article/pii/S2950160126000458" target="_blank">[1],</a></sup>, gives one of the clearest overviews so far of this problem from the grid's side. It explains how AI data centers are built, how their power use behaves across the life of a model, what that behavior does to power systems over timescales from decades to fractions of a second, and what grid operators, data center owners, and even ordinary AI users can do about it.
+A recent study on electricity consumption and impacts of AI data centers by Xin Chen et al. <sup><a href="https://www.sciencedirect.com/science/article/pii/S2950160126000458" target="_blank">[1]</a></sup>, gives one of the clearest overviews so far of this problem from the grid's side. It explains how AI data centers are built, how their power use behaves across the life of a model, what that behavior does to power systems over timescales from decades to fractions of a second, and what grid operators, data center owners, and even ordinary AI users can do about it.
 
 This article walks through the main findings of that paper and then applies them to Pakistan, a country that announced in 2025 that it would set aside 2,000 MW of electricity for AI data centers and bitcoin mining. Pakistan's power sector has an unusual mix of problems: too much contracted capacity, too little grid demand, a transmission network that is already congested, and a rooftop solar boom that official statistics barely capture. 
 
@@ -22,7 +22,7 @@ This article walks through the main findings of that paper and then applies them
 
 A traditional data center handles a steady, predictable workload on mostly CPU-based servers. An AI data center is built to train and run large models on dense clusters of GPUs and TPUs, and that changes almost everything about how it uses power. Table 1 summarizes this comparison.
 
-**Table 1. Traditional versus AI data centers (adapted from Table I of the preprint)**
+**Table 1. Traditional versus AI data centers (adapted from Table I of Chen et al. [1])**
 
 | Feature | Traditional data center | AI data center |
 |---|---|---|
@@ -62,9 +62,9 @@ To understand why these facilities behave the way they do, it helps to follow th
 
 As shown in the diagram above, power arrives from the utility grid at medium or high voltage. In the United States this ranges from about 13.2 kV for small sites under 10 MW to 115 to 230 kV for hyperscale sites above 100 MW. An automatic transfer switch (ATS) selects between the grid and on-site backup generation. Step-down transformers bring the voltage to around 480 V. An uninterruptible power supply (UPS) sits in the path to bridge the gap between a grid outage and the moment backup generators come online; a double-conversion UPS rectifies AC to DC, keeps a battery bank charged, and inverts back to AC. Power distribution units (PDUs) then feed the server racks, where a power factor correction (PFC) rectifier and DC-DC converters deliver clean DC power to CPUs, GPUs, TPUs, storage, and networking equipment. A large cooling system runs alongside, removing the heat those chips produce.
 
-The preprint summarizes the electrical infrastructure as three layers:
+The study summarizes the electrical infrastructure as three layers:
 
-**Table 2. Electric power infrastructure in AI data centers (adapted from Table II of the preprint)**
+**Table 2. Electric power infrastructure in AI data centers (adapted from Table II of Chen et al. [1])**
 
 | Component | Function | Key equipment | Details |
 |---|---|---|---|
@@ -74,7 +74,7 @@ The preprint summarizes the electrical infrastructure as three layers:
 
 Cooling deserves special attention because it is the second-largest consumer of electricity in the building. Air cooling is cheap and simple but struggles above roughly 20 to 30 kW per rack. Liquid cooling, either by pumping coolant through cold plates on the chips (direct-to-chip) or by submerging whole servers in dielectric fluid (immersion), handles far higher densities. Hybrid systems mix the two.
 
-**Table 3. Cooling techniques for AI data centers (adapted from Table III of the preprint)**
+**Table 3. Cooling techniques for AI data centers (adapted from Table III of Chen et al. [1])**
 
 | Cooling method | Heat density suitability | PUE range | Pros | Cons |
 |---|---|---|---|---|
@@ -102,7 +102,7 @@ Inside a facility, IT equipment typically accounts for 40 to 50% of total electr
 
 ## How AI Workloads Use Power, Stage by Stage
 
-One of the most useful parts of the preprint is its breakdown of power use across the four stages of an AI model's life: preparation, training, fine-tuning, and inference. According to EPRI estimates cited in the paper, inference accounts for about 60% of AI computing energy, training about 30%, and preparation plus fine-tuning the remaining 10%.
+One of the most useful parts of the study is its breakdown of power use across the four stages of an AI model's life: preparation, training, fine-tuning, and inference. According to EPRI estimates cited in the paper, inference accounts for about 60% of AI computing energy, training about 30%, and preparation plus fine-tuning the remaining 10%.
 
 **Preparation.** This covers designing the model and collecting, cleaning and tokenizing terabytes of training data. The work is widely dispersed and hard to measure, but it matters: data-centric techniques such as removing redundant samples can cut training energy by more than 90% in some experiments.
 
@@ -117,20 +117,20 @@ One of the most useful parts of the preprint is its breakdown of power use acros
 </figure>
 
 
-For a long prompt, the preprint cites estimates of 39.2 Wh for GPT-o3, 33.6 Wh for DeepSeek-R1 and 30.5 Wh for GPT-4.5, compared with 0.45 Wh for GPT-4.1 Nano and 0.3 Wh for a Google search. That is a difference of almost 100 times between a small and a large model on the same kind of task.
+For a long prompt, the study cites estimates of 39.2 Wh for GPT-o3, 33.6 Wh for DeepSeek-R1 and 30.5 Wh for GPT-4.5, compared with 0.45 Wh for GPT-4.1 Nano and 0.3 Wh for a Google search. That is a difference of almost 100 times between a small and a large model on the same kind of task.
 
 <figure align="center">
 <img src="figures/fig03_load_patterns.png" alt="Illustrative GPU power patterns during training, fine-tuning and inference" width="800" />
 </figure>
 
 
-The figure above sketches the shapes shown in Figure 3 of the preprint, which are based on measurements of GPT-2 workloads. Note that this redrawing uses synthetic data to reproduce the shapes, not the original measurements. Training holds near a high plateau with occasional deep dips. Fine-tuning swings rapidly between high and low power, with the swings becoming less frequent over time. Inference shows short, sharp spikes driven by unpredictable user requests, plus a daily cycle that follows when people are awake and working.
+The figure above sketches the load shapes reported in the study [1], which are based on measurements of GPT-2 workloads. Note that this redrawing uses synthetic data to reproduce the shapes, not the original measurements. Training holds near a high plateau with occasional deep dips. Fine-tuning swings rapidly between high and low power, with the swings becoming less frequent over time. Inference shows short, sharp spikes driven by unpredictable user requests, plus a daily cycle that follows when people are awake and working.
 
 ## Grid Challenge One: Long-Term Planning and Interconnection
 
 Over years to decades, the central problem is simple: demand is arriving faster than generation and transmission can be built. Major grid upgrades typically take 5 to 10 years to plan, permit and construct, while a data center can be built in two. Studies cited in the paper found that resource adequacy could severely limit planned data center growth in grids such as EirGrid in Ireland and Dominion Energy in the United States.
 
-The preprint points to three responses. The first is **co-planning**: siting data centers, transmission lines, generation, and storage together rather than separately. The second is **co-location with dedicated generation**, for example Amazon's arrangement to take about 960 MW directly from a nuclear plant in Pennsylvania, or Google's agreement with Kairos Power for up to 500 MW of small modular reactors. The third is clearer **interconnection rules**; Texas Senate Bill 6 (2025), for instance, now requires loads above 75 MW to disclose backup generation, pay a minimum USD 100,000 study fee, prove site control, and commit to covering transmission costs.
+The study points to three responses. The first is **co-planning**: siting data centers, transmission lines, generation, and storage together rather than separately. The second is **co-location with dedicated generation**, for example Amazon's arrangement to take about 960 MW directly from a nuclear plant in Pennsylvania, or Google's agreement with Kairos Power for up to 500 MW of small modular reactors. The third is clearer **interconnection rules**; Texas Senate Bill 6 (2025), for instance, now requires loads above 75 MW to disclose backup generation, pay a minimum USD 100,000 study fee, prove site control, and commit to covering transmission costs.
 
 ## Grid Challenge Two: Short-Term Operation and Electricity Markets
 
@@ -148,7 +148,7 @@ At timescales from fractions of a second to minutes, the problems become physica
 <img src="figures/fig05_frequency_trip.png" alt="Illustrative grid frequency response to sudden loss of large electronic loads" width="800" />
 </figure>
 
-The figure above sketches the ERCOT study shown in Figure 4 of the preprint (redrawn for illustration, not the original data). When more than about 2,600 MW of such load trips suddenly, system frequency can rise to around 60.4 Hz, a level at which conventional generators may fail to ride through, risking cascading failures. ERCOT has since considered ride-through requirements for large data center and crypto-mining loads.
+The figure above sketches the ERCOT results discussed in the study [1] (redrawn for illustration, not the original data). When more than about 2,600 MW of such load trips suddenly, system frequency can rise to around 60.4 Hz, a level at which conventional generators may fail to ride through, risking cascading failures. ERCOT has since considered ride-through requirements for large data center and crypto-mining loads.
 
 **Power swings.** When tens of thousands of GPUs alternate between computing and communicating in lockstep, the whole facility can swing by tens to hundreds of megawatts within a second. Such swings can disturb frequency, cause voltage excursions, and excite oscillations; a major resonance event was recorded across several Facebook data centers in 2017. The paper lists three mitigation approaches from the data center side: software that injects filler workloads to smooth transitions, GPU firmware that enforces ramp limits and power floors, and rack-level energy storage that absorbs and releases power as needed.
 
@@ -164,7 +164,7 @@ Water is the quiet constraint. A 100 MW U.S. data center uses about 2 million li
 
 ## Solutions From Three Sides
 
-The preprint organizes solutions by who can act.
+The study organizes solutions by who can act.
 
 **The power grid** can improve AI load forecasting using job queue data and machine learning, build detailed electromagnetic transient (EMT) models of data center dynamics, design demand response programs suited to AI loads, and set clear standards. Simple price signals may not work, because AI operators earn far more from computing than they would save by shifting load, and price-driven deferral can cause rebound peaks. Contract-based programs work better; Google has signed agreements with utilities in Indiana and Tennessee to curtail AI workloads during grid stress. Proposed UPS ride-through specifications would require data centers to stay connected down to 50 to 70% of nominal voltage and resynchronize within one second, and NERC has set up a Large Loads Task Force.
 
@@ -245,25 +245,25 @@ In May 2025 the Ministry of Finance announced that 2,000 MW of electricity would
 <img src="figures/fig12_pk_allocation_context.png" alt="The 2,000 MW allocation compared with Pakistan's installed capacity, peak demand and surplus" width="800" />
 </figure>
 
-The numbers help put this in proportion. On the power side, 2,000 MW is about 5% of utility-scale installed capacity and about 7% of the roughly 28 GW summer peak in recent years. It is equal to about twenty hyperscale AI facilities at the 100 MW scale described in the preprint. On the energy side, a 2,000 MW load running at a 90% load factor would use about 15.8 TWh a year. That is around 14% of FY25 grid sales, more than the entire commercial sector (9.7 TWh) and almost three times agriculture (5.9 TWh). (This energy figure is my own back-of-the-envelope calculation, not an official estimate.)
+The numbers help put this in proportion. On the power side, 2,000 MW is about 5% of utility-scale installed capacity and about 7% of the roughly 28 GW summer peak in recent years. It is equal to about twenty hyperscale AI facilities at the 100 MW scale described in the study. On the energy side, a 2,000 MW load running at a 90% load factor would use about 15.8 TWh a year. That is around 14% of FY25 grid sales, more than the entire commercial sector (9.7 TWh) and almost three times agriculture (5.9 TWh). (This energy figure is my own back-of-the-envelope calculation, not an official estimate.)
 
-That is large enough to make a real difference to how much of the fixed capacity bill gets paid by grid sales. It is also large enough to bring every challenge in the preprint home.
+That is large enough to make a real difference to how much of the fixed capacity bill gets paid by grid sales. It is also large enough to bring every challenge in the study home.
 
-## Applying the Research Study'd Lessons to Pakistan
+## Applying the Study's Lessons to Pakistan
 
-**Long-term planning: the binding constraint is transmission, not generation.** Pakistan has spare generating capacity, but its grid does not move power well. In FY25, 64% of 500 kV transformers and 59% of 220 kV transformers ran above 80% of their capacity, and the south-to-north corridor is limited to about 1,800 MW in places because of infrastructure constraints. The Matiari-Lahore HVDC line ran at only 35% utilization because downstream substations were delayed. A cluster of data centers placed without regard to these bottlenecks would just move the congestion around. The preprint's call for co-planning applies directly: data centers should be sited where surplus power can actually reach them, for example near underused coal and RLNG plants or close to the nuclear plants near Karachi, and planned together with the grid upgrades already scheduled.
+**Long-term planning: the binding constraint is transmission, not generation.** Pakistan has spare generating capacity, but its grid does not move power well. In FY25, 64% of 500 kV transformers and 59% of 220 kV transformers ran above 80% of their capacity, and the south-to-north corridor is limited to about 1,800 MW in places because of infrastructure constraints. The Matiari-Lahore HVDC line ran at only 35% utilization because downstream substations were delayed. A cluster of data centers placed without regard to these bottlenecks would just move the congestion around. The study's call for co-planning applies directly: data centers should be sited where surplus power can actually reach them, for example near underused coal and RLNG plants or close to the nuclear plants near Karachi, and planned together with the grid upgrades already scheduled.
 
-**Short-term operation: AI load could help, if it is flexible.** Pakistan's peak demand runs in summer evenings, when solar output collapses and air conditioners run hardest. A data center that draws steadily around the clock helps fill troughs and raise plant utilization, which is exactly what the capacity-payment problem needs. But an AI facility that adds load at the evening peak would worsen load-shedding. The preprint's ideas of contract-based demand response and temporal flexibility (scheduling training and batch work in the middle of the day, when rooftop solar has already cut grid demand) fit Pakistan's load shape well. Tariff design could reward exactly that behavior.
+**Short-term operation: AI load could help, if it is flexible.** Pakistan's peak demand runs in summer evenings, when solar output collapses and air conditioners run hardest. A data center that draws steadily around the clock helps fill troughs and raise plant utilization, which is exactly what the capacity-payment problem needs. But an AI facility that adds load at the evening peak would worsen load-shedding. The study's ideas of contract-based demand response and temporal flexibility (scheduling training and batch work in the middle of the day, when rooftop solar has already cut grid demand) fit Pakistan's load shape well. Tariff design could reward exactly that behavior.
 
-**Real-time stability: a weaker grid is more exposed.** A grid that already struggles with overloaded transformers and occasional nationwide blackouts has less margin to absorb large, fast power swings. The ERCOT experience, where losing about 2,600 MW of electronic load pushed frequency to dangerous levels, is a warning for a system whose total peak is about a tenth of ERCOT's peak. Before connecting hundreds of megawatts of AI load, Pakistan should adopt ride-through standards, ramp-rate limits, and dynamic model requirements of the kind the preprint describes, and should require on-site storage to smooth swings.
+**Real-time stability: a weaker grid is more exposed.** A grid that already struggles with overloaded transformers and occasional nationwide blackouts has less margin to absorb large, fast power swings. The ERCOT experience, where losing about 2,600 MW of electronic load pushed frequency to dangerous levels, is a warning for a system whose total peak is about a tenth of ERCOT's peak. Before connecting hundreds of megawatts of AI load, Pakistan should adopt ride-through standards, ramp-rate limits, and dynamic model requirements of the kind the study describes, and should require on-site storage to smooth swings.
 
 **Water.** Pakistan is one of the most water-stressed countries in the world. A 100 MW facility using 2 million liters a day would be hard to justify in many locations. Liquid and closed-loop cooling, and siting near the coast or in cooler northern areas, should be preconditions rather than afterthoughts.
 
 **Carbon.** About half of Pakistan's utility-scale generation is low-carbon. If AI load is served mainly from idle imported coal and RLNG plants, its carbon footprint will be high and its fuel import bill significant. If it is matched with hydel, nuclear, and new solar and wind, Pakistan could offer genuinely clean compute, which international customers increasingly demand.
 
-**Table 6. The preprint's challenges mapped onto Pakistan's grid**
+**Table 6. The study's challenges mapped onto Pakistan's grid**
 
-| Preprint challenge | Pakistan's situation | Possible response |
+| Challenge identified in [1] | Pakistan's situation | Possible response |
 |---|---|---|
 | Generation shortage | Surplus: about 7 GW idle, thermal utilization 43% | Use AI load to raise utilization of existing plants |
 | Grid infrastructure limits | Overloaded 500/220 kV transformers; south-north corridor constraints | Co-plan data center sites with transmission upgrades |
@@ -275,13 +275,13 @@ That is large enough to make a real difference to how much of the fixed capacity
 
 ## Conclusion
 
-The preprint by Chen and colleagues makes a clear point: AI data centers are not just bigger versions of the server farms we already know. They pack more power into each rack, change their draw faster, connect to the grid through electronics rather than machines, and cluster in particular places. Those features create problems at every timescale a grid operator cares about, from building transmission over a decade to holding frequency steady over a second. The solutions have to come from grid operators, data center builders, and AI users working together.
+The study by Chen and colleagues [1] makes a clear point: AI data centers are not just bigger versions of the server farms we already know. They pack more power into each rack, change their draw faster, connect to the grid through electronics rather than machines, and cluster in particular places. Those features create problems at every timescale a grid operator cares about, from building transmission over a decade to holding frequency steady over a second. The solutions have to come from grid operators, data center builders, and AI users working together.
 
-For Pakistan, this is both an opportunity and a test. The country has something the rest of the world is short of: generating capacity that is already built and already being paid for. A well-designed AI data center sector could turn that burden into revenue, lower the fixed cost each household pays, and build a domestic digital industry. But the same sector, planned badly, could congest an already strained transmission network, deepen evening shortages, consume scarce water, and expose a fragile grid to large, fast swings it is not built to absorb. The difference will come down to the details the preprint emphasizes: where facilities are sited, how they connect, when they run, and what standards they must meet.
+For Pakistan, this is both an opportunity and a test. The country has something the rest of the world is short of: generating capacity that is already built and already being paid for. A well-designed AI data center sector could turn that burden into revenue, lower the fixed cost each household pays, and build a domestic digital industry. But the same sector, planned badly, could congest an already strained transmission network, deepen evening shortages, consume scarce water, and expose a fragile grid to large, fast swings it is not built to absorb. The difference will come down to the details the study emphasizes: where facilities are sited, how they connect, when they run, and what standards they must meet.
 
 ## Sources
 
-- Xin Chen, Xiaoyang Wang, Ana Colacelli, Matt Lee, Le Xie, [Electricity Demand and Grid Impacts of AI Data Centers: Challenges and Prospects](https://arxiv.org/abs/2509.07218), arXiv:2509.07218, September 2025 (source of all global and U.S. figures, Tables 1 to 3, and Figures 1 to 5 redrawn here)
+1. Xin Chen, Xiaoyang Wang, Ana Colacelli, Matt Lee, Le Xie, "Electricity Demand and Grid Impacts of AI Data Centers: Challenges and Prospects," Elsevier, 2026. Available at ScienceDirect: [https://www.sciencedirect.com/science/article/pii/S2950160126000458](https://www.sciencedirect.com/science/article/pii/S2950160126000458) (source of all global and U.S. figures, Tables 1 to 3, and the redrawn figures on AI data centers)
 - NEPRA, [State of the Industry Report 2025](https://www.nepra.org.pk/publications/State%20of%20Industry%20Reports/State%20of%20Industry%20Report%202025.pdf)
 - Renewables First, [Pakistan Electricity Review 2026](https://uploads.renewablesfirst.org/Pakistan%20Electricity%20Review%202026.pdf) (installed capacity, generation mix, distributed solar, grid sales, utilization and transmission data)
 - Finance Division, [Pakistan Economic Survey 2025-26, Chapter 14: Energy](https://www.finance.gov.pk/survey/chapter_26/14_Energy.pdf) (FY25 sectoral consumption, 49,651 MW capacity)
